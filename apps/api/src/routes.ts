@@ -7,8 +7,12 @@ import { createAssignmentsRouter } from "./modules/assignments/index.js";
 import { createAttendanceRouter } from "./modules/attendance/index.js";
 import { createTimetableRouter } from "./modules/monitoring/monitoring.routes.js";
 import { createAuthRouter } from "./modules/auth/index.js";
+import { createClassroomsRouter } from "./modules/classrooms/index.js";
 import { createCoursesRouter } from "./modules/courses/index.js";
+import { createDepartmentsRouter } from "./modules/departments/index.js";
 import { createEnrolmentsRouter } from "./modules/enrolments/index.js";
+import { createExamsRouter } from "./modules/exams/index.js";
+import { createFacultiesRouter } from "./modules/faculties/index.js";
 import { createUsersRouter } from "./modules/users/index.js";
 import type { PasswordHasher } from "./infra/crypto/password.js";
 
@@ -28,6 +32,10 @@ export function createApiRouter(options: ApiRouterOptions): Router {
   router.use(createCoursesRouter(deps));
   router.use(createAssignmentsRouter(deps));
   router.use(createEnrolmentsRouter(deps));
+  router.use(createClassroomsRouter(deps));
+  router.use(createDepartmentsRouter(deps));
+  router.use(createExamsRouter(deps));
+  router.use(createFacultiesRouter(deps));
 
   router.use(createAttendanceRouter(deps));
   router.use(createAssessmentsRouter(deps));

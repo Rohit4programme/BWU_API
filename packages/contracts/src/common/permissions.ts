@@ -46,6 +46,14 @@ export const PERMISSIONS = [
   "permission:manage",
   "job:read",
   "job:manage",
+  "department:read",
+  "department:manage",
+  "classroom:read",
+  "classroom:manage",
+  "faculty:read",
+  "faculty:manage",
+  "exam:read",
+  "exam:manage",
 ] as const;
 
 export type Permission = (typeof PERMISSIONS)[number];
@@ -362,6 +370,10 @@ export const DEFAULT_ROLE_PERMISSIONS: Record<UserRole, readonly Permission[]> =
     "announcement:read",
     "timetable:read",
     "settings:read",
+    "department:read",
+    "classroom:read",
+    "faculty:read",
+    "exam:read",
   ],
   faculty: [
     "academic:structure:read",
@@ -388,6 +400,10 @@ export const DEFAULT_ROLE_PERMISSIONS: Record<UserRole, readonly Permission[]> =
     "report:export",
     "correction:request",
     "settings:read",
+    "department:read",
+    "classroom:read",
+    "faculty:read",
+    "exam:read",
   ],
   admin: PERMISSIONS,
 };
